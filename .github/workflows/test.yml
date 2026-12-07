@@ -1,0 +1,23 @@
+name: test
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            # Fails on Dependabot branches on purpose, so the scheduled
+            # notifier has a failing security PR to report.
+            - name: Fail on Dependabot branches
+              env:
+                  HEAD_REF: ${{ github.head_ref }}
+              run: |
+                  case "$HEAD_REF" in
+                      dependabot/*) echo "Failing on purpose for the pull_request spike"; exit 1 ;;
+                  esac

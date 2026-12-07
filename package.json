@@ -1,0 +1,9 @@
+{
+  "name": "qao-prt-fixture-pull-request",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "mkdirp": "0.5.5"
+  },
+  "description": "pull_request trigger spike fixture"
+}

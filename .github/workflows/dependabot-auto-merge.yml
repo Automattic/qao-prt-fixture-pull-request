@@ -1,0 +1,28 @@
+name: Dependabot auto-merge
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, labeled, auto_merge_enabled]
+    schedule:
+        - cron: '*/20 * * * *'
+    workflow_dispatch:
+
+# Spike: the caller triggers on pull_request, not pull_request_target.
+# No secrets. GITHUB_TOKEN reads alerts with vulnerability-alerts: read.
+permissions:
+    pull-requests: write
+    contents: write
+    statuses: write
+    vulnerability-alerts: read
+
+jobs:
+    dependabot-auto-merge:
+        uses: Automattic/dependabot-auto-merge-action/.github/workflows/dependabot-auto-merge.yml@f5d7d2429c21e2f92aa1579975ffd121e099ee6d # qao-pr-trigger-spike
+        permissions:
+            pull-requests: write
+            contents: write
+            statuses: write
+            vulnerability-alerts: read
+        with:
+            event-name: ${{ github.event_name == 'workflow_dispatch' && 'schedule' || github.event_name }}
+            merge-mode: human-only
